@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1000 Kosakata Inggris — Daftar & Pelafalan</title>
+  <script>
+    // Pasang tema sebelum halaman tampil agar tidak berkedip
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("ekamus-theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="site-header">
+      <div class="header-inner">
+        <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false">
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <span class="theme-label">Mode malam</span>
+        </button>
+        <p class="eyebrow">Daftar Kosakata</p>
+        <h1 class="site-title">1.000 Kosakata Bahasa Inggris</h1>
+        <p class="site-subtitle">
+          Kamus saku sederhana. Tekan tombol Dengar untuk mendengar cara pengucapan setiap kata.
+        </p>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="toolbar" aria-label="Pencarian dan filter kosakata">
+        <div class="search-box">
+          <label for="searchInput" class="visually-hidden">Cari kata atau arti</label>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Cari kata Inggris atau arti Indonesia..."
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            class="clear-btn"
+            aria-label="Hapus pencarian"
+            title="Hapus pencarian"
+            hidden
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="filter-row">
+          <div class="range-tabs" role="tablist" aria-label="Rentang kosakata">
+            <button type="button" class="range-tab is-active" data-range="all" role="tab" aria-selected="true">
+              Semua (1–1000)
+            </button>
+            <button type="button" class="range-tab" data-range="1-500" role="tab" aria-selected="false">
+              Bagian 1 (1–500)
+            </button>
+            <button type="button" class="range-tab" data-range="501-1000" role="tab" aria-selected="false">
+              Bagian 2 (501–1000)
+            </button>
+          </div>
+
+          <div class="status-meta">
+            <span id="resultCount" class="result-count">Memuat kosakata...</span>
+            <span id="ttsNotice" class="tts-notice" hidden></span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Daftar kosakata">
+        <ul id="wordList" class="word-list" aria-live="polite"></ul>
+        <div id="emptyState" class="empty-state" hidden>
+          <p class="empty-title">Tidak ada kosakata yang cocok.</p>
+          <p class="empty-desc">Coba kata kunci lain atau pilih rentang kosakata yang berbeda.</p>
+        </div>
+        <div id="errorState" class="error-state" hidden>
+          <p class="empty-title">Gagal memuat berkas JSON.</p>
+          <p class="empty-desc" id="errorDetail">
+            Pastikan halaman dijalankan melalui lokal server dan file JSON berada di folder yang sama.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>1.000 kosakata bahasa Inggris &middot; Dengarkan cara pengucapannya langsung</p>
+    </footer>
+  </div>
+
+  <script src="words-data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
